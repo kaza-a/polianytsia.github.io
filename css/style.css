@@ -1,0 +1,323 @@
+body{
+	background-color: #14171f;
+	color: #e6e8ee;
+	font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+}
+
+.header{
+	text-align: center;
+	font-size: 2em;
+	color: #f2f3f7;
+	font-family: "Playfair Display", Georgia, serif;
+}
+
+.amp{
+	color: #e84a5f;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 15%;
+  gap: 16px;
+  padding: 0 16px;
+}
+
+.gallery {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+	align-content: start;
+	min-height: 670px;
+}
+
+.card{
+	position: relative;
+	border-radius: 5px;
+	border: 1px solid #323a4d;
+	background-color: #1e2330;
+	transition: transform 0.2s;
+}
+
+.card-top{
+	gap: 15px;
+	display: flex;
+	flex-direction: row;
+	align-items: start;
+	flex-grow:1;
+}
+
+.card-calories{
+	border-top: 1px solid #323a4d;
+	padding-top: 10px;
+	text-align: center;
+	color: #b4bacb;
+}
+
+.card-img {
+	margin-top: 10px;
+	margin-left: 10px;
+	border: 1p solid #323a4d;
+  width: 170px;
+  height: 130px;
+  object-fit: cover;
+}
+
+.card:hover{
+	z-index: 1;
+	transform: scale(1.1);
+	box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7);
+}
+
+.filter-input{
+	display: none;
+}
+
+.calories-value,
+.calories-title{
+	text-align: center;
+}
+
+.calories-filter{
+	margin: 0 auto;
+}
+
+.filters {
+  grid-column: 2;
+  grid-row: 1;
+  background-color: #1a1f2b;
+  border-radius: 10px;
+	border: 1px solid #323a4d;
+  padding: 16px;
+}
+
+.type-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-btn {
+	position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 45px;
+  background-color: #2a3144;
+  color: #d7dbe6;
+  border: 2px solid #3d4660;
+  border-radius: 10px;
+  cursor: pointer;
+	transition: transform 0.2s;
+}
+
+#f-pie:checked ~ main label[for="f-pie"],
+#f-roll:checked ~ main label[for="f-roll"],
+#f-cheesecake:checked ~ main label[for="f-cheesecake"],
+#f-pastry:checked ~ main label[for="f-pastry"],
+#f-cake:checked ~ main label[for="f-cake"] {
+  border-color: #e84a5f;
+}
+
+#f-pie:checked ~ main article:not([data-type="pie"]),
+#f-roll:checked ~ main article:not([data-type="roll"]),
+#f-cheesecake:checked ~ main article:not([data-type="cheesecake"]),
+#f-pastry:checked ~ main article:not([data-type="pastry"]),
+#f-cake:checked ~ main article:not([data-type="cake"]) {
+  display: none;
+}
+
+.filter-btn:hover {
+  border-color: #7a86a8;
+	transform: scale(1.1);
+	z-index: 1;
+}
+
+.calories-range {
+  --min: 0%;
+  --max: 40%;
+  position: relative;
+  height: 20px;
+  margin: 0 8px;
+}
+
+.calories-range::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #3a4256;
+  transform: translateY(-50%);
+}
+
+.range-fill {
+  position: absolute;
+  top: 50%;
+  left: var(--min);
+  width: calc(var(--max) - var(--min));
+  height: 2px;
+  background: #e84a5f;
+  transform: translateY(-50%);
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: #e84a5f;
+  transform: translateY(-50%);
+}
+
+.thumb:first-of-type { left: var(--min); }
+.thumb:last-of-type  { left: var(--max); }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  color: #b4bacb;
+}
+
+.footer a {
+  color: #e84a5f;
+}
+
+@media screen and (min-width:375px) and (max-width:729px){
+
+	main {
+		margin: 0 auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    padding: 0 16px;
+    width: 100%;
+		gap: 16px;
+    box-sizing: border-box;
+  }
+
+	.gallery{
+		grid-column: 1;
+		grid-row: 2;
+		grid-template-columns: repeat(1,1fr);
+	}
+
+	.card-img{
+		margin-left: 0;
+		margin-top: 0;
+		height: 250px;
+		width: 100%;
+	}
+
+	.filters{
+		grid-row:1;
+		grid-column: 1;
+		border: none;
+		background-color: #14171f;
+	}
+
+	.type-filter{
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: 1fr 1fr 1fr;
+	}
+
+	.calories-range,
+	.calories-value,
+	.calories-title,
+	.card-title,
+	.card-calories{
+		display: none;
+	}
+
+	.footer{
+		margin-top: 10px;
+		display: flex;
+		padding: 2px;
+	}
+
+	.mail::before{
+		content: "\A";
+		white-space: pre;
+	}
+
+	.footer p{
+		margin: 0;
+	}
+}
+
+@media screen and (min-width:730px) and (max-width:1199px){
+
+	main {
+		margin: 0 auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    padding: 0 16px;
+    width: 100%;
+		gap: 16px;
+    box-sizing: border-box;
+  }
+
+	.gallery{
+		grid-column: 1;
+		grid-row: 2;
+		grid-template-columns: repeat(3,1fr);
+	}
+	
+	.card-top{
+		display: flex;
+		flex-direction: column;
+	}
+	
+	.card-title{
+		font-size: 1rem;
+		margin: 10px;
+		margin-top: -10px;
+	}
+	
+	.card-img{
+		margin: 10px auto;
+		height: 200px;
+		width: 90%;
+	}
+
+	.filters{
+		grid-row:1;
+		grid-column: 1;
+		border: none;
+		background-color: #14171f;
+	}
+
+	.type-filter{
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr;
+		grid-template-rows: 1fr 1fr;
+	}
+
+	.calories-range,
+	.calories-value,
+	.calories-title,
+	.card-calories{
+		display: none;
+	}
+
+	.footer{
+		margin-top: 10px;
+		display: flex;
+		padding: 2px;
+	  justify-content: space-between;
+	}
+
+	.mail::before{
+		content: "\A";
+		white-space: pre;
+	}
+
+	.footer p{
+		margin: 0;
+	}
+}
